@@ -129,3 +129,62 @@ def fit_distribution(samples: list[int], *, independent: bool = False) -> dict[i
     closed = {bit: sum(bool(mask & bit) for mask in samples) / len(samples) for bit in SHUTTERS.values()}
     return {mask: prod(p if mask & bit else (1 - p) for bit, p in closed.items())
             for mask in range(1 << len(SHUTTERS))}
+
+
+def dispatch(plan: Plan, closed: int) -> Outcome:
+    if not plan.primary.shutters & closed:
+        return Outcome("primary", plan.primary.minutes, plan.primary.minutes)
+    if plan.backup is not None and not plan.backup.shutters & closed:
+        return Outcome("backup", plan.backup.minutes + BACKUP_COST, plan.backup.minutes)
+    return Outcome("failed", FAILURE_COST, None)
+
+
+def upper_tail_mean(losses: dict[int, float], mass: float = TAIL_MASS) -> float:
+    """Average the worst given probability mass, taking fractional boundary mass."""
+    remaining = mass
+    total = 0.0
+    for cost in sorted(losses, reverse=True):
+        probability = min(remaining, losses[cost])
+        total += cost * probability
+        remaining -= probability
+        if remaining <= 1e-12:
+            break
+    return total / mass
+
+
+def plan_score(plan: Plan, distribution: dict[int, float], tail_weight: float) -> float:
+    probability_by_loss: dict[int, float] = {}
+    for mask, probability in distribution.items():
+        cost = dispatch(plan, mask).cost
+        probability_by_loss[cost] = probability_by_loss.get(cost, 0.0) + probability
+    mean = sum(cost * probability for cost, probability in probability_by_loss.items())
+    return mean + tail_weight * upper_tail_mean(probability_by_loss)
+
+
+def build_plans(*, tail_weight: float = TAIL_WEIGHT) -> dict[str, Plan]:
+    routes = candidate_routes()
+    # Equal shutter masks imply the same availability. A longer route is dominated.
+    fastest_by_mask = {}
+    for route in routes:
+        fastest_by_mask.setdefault(route.shutters, route)
+    distinct = list(fastest_by_mask.values())
+    pairs = [Plan(a, b) for a, b in combinations(distinct, 2)]
+    samples = draw_scenarios(TRAINING_SEED, TRAINING_COUNT)
+    joint = fit_distribution(samples)
+    independent = fit_distribution(samples, independent=True)
+    return {
+        "shortest": Plan(routes[0]),
+        "shortest_pair": pairs[0],
+        "mean": min(pairs, key=lambda plan: plan_score(plan, joint, 0)),
+        "independent": min(pairs, key=lambda plan: plan_score(plan, independent, tail_weight)),
+        "joint": min(pairs, key=lambda plan: plan_score(plan, joint, tail_weight)),
+    }
+
+
+METHODS = {
+    "shortest": "Shortest route",
+    "shortest_pair": "Two fastest routes",
+    "mean": "Joint mean-cost planner",
+    "independent": "Independent tail planner",
+    "joint": "Joint tail planner",
+}
