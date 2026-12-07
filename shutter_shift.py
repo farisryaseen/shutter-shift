@@ -107,3 +107,25 @@ def candidate_routes(limit: int = CANDIDATE_LIMIT) -> list[Route]:
             heappush(queue, (new_minutes + estimates[next_room], new_minutes,
                              (*path, next_room), shutter_mask | edge_mask))
     return routes
+
+
+def draw_scenarios(seed: int, count: int, *, stress: bool = False) -> list[int]:
+    rng = Random(seed)
+    choices = [(mask, stressed if stress else nominal) for _, mask, nominal, stressed in FAULTS]
+    scenarios = []
+    for _ in range(count):
+        mask = 0
+        for fault, probability in choices:
+            if rng.random() < probability:
+                mask |= fault
+        scenarios.append(mask)
+    return scenarios
+
+
+def fit_distribution(samples: list[int], *, independent: bool = False) -> dict[int, float]:
+    """Fit an empirical joint distribution or a product with identical marginals."""
+    if not independent:
+        return {mask: count / len(samples) for mask, count in Counter(samples).items()}
+    closed = {bit: sum(bool(mask & bit) for mask in samples) / len(samples) for bit in SHUTTERS.values()}
+    return {mask: prod(p if mask & bit else (1 - p) for bit, p in closed.items())
+            for mask in range(1 << len(SHUTTERS))}
