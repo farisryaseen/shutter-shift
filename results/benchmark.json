@@ -1,0 +1,319 @@
+{
+  "trials_per_regime": 10000,
+  "candidate_count": 16,
+  "plans": {
+    "shortest": {
+      "primary": {
+        "rooms": [
+          "receiving",
+          "west",
+          "textiles_w",
+          "textiles_e",
+          "east",
+          "vault"
+        ],
+        "minutes": 12,
+        "shutters": 1
+      },
+      "backup": null
+    },
+    "shortest_pair": {
+      "primary": {
+        "rooms": [
+          "receiving",
+          "west",
+          "textiles_w",
+          "textiles_e",
+          "east",
+          "vault"
+        ],
+        "minutes": 12,
+        "shutters": 1
+      },
+      "backup": {
+        "rooms": [
+          "receiving",
+          "west",
+          "prints_w",
+          "prints_e",
+          "east",
+          "vault"
+        ],
+        "minutes": 13,
+        "shutters": 2
+      }
+    },
+    "mean": {
+      "primary": {
+        "rooms": [
+          "receiving",
+          "west",
+          "textiles_w",
+          "textiles_e",
+          "east",
+          "vault"
+        ],
+        "minutes": 12,
+        "shutters": 1
+      },
+      "backup": {
+        "rooms": [
+          "receiving",
+          "west",
+          "ceramics_w",
+          "ceramics_e",
+          "east",
+          "vault"
+        ],
+        "minutes": 15,
+        "shutters": 4
+      }
+    },
+    "independent": {
+      "primary": {
+        "rooms": [
+          "receiving",
+          "west",
+          "textiles_w",
+          "textiles_e",
+          "east",
+          "vault"
+        ],
+        "minutes": 12,
+        "shutters": 1
+      },
+      "backup": {
+        "rooms": [
+          "receiving",
+          "west",
+          "prints_w",
+          "prints_e",
+          "east",
+          "vault"
+        ],
+        "minutes": 13,
+        "shutters": 2
+      }
+    },
+    "joint": {
+      "primary": {
+        "rooms": [
+          "receiving",
+          "west",
+          "textiles_w",
+          "textiles_e",
+          "east",
+          "vault"
+        ],
+        "minutes": 12,
+        "shutters": 1
+      },
+      "backup": {
+        "rooms": [
+          "receiving",
+          "west",
+          "archive_w",
+          "archive_e",
+          "east",
+          "vault"
+        ],
+        "minutes": 25,
+        "shutters": 8
+      }
+    }
+  },
+  "regimes": {
+    "nominal": {
+      "seed": 70193,
+      "metrics": {
+        "shortest": {
+          "failure_pct": 23.15,
+          "backup_pct": 0.0,
+          "mean_cost": 24.2695,
+          "tail_cost": 65.0,
+          "delivered_minutes": 12.0
+        },
+        "shortest_pair": {
+          "failure_pct": 22.06,
+          "backup_pct": 1.09,
+          "mean_cost": 23.7245,
+          "tail_cost": 65.0,
+          "delivered_minutes": 12.01398511675648
+        },
+        "mean": {
+          "failure_pct": 6.41,
+          "backup_pct": 16.74,
+          "mean_cost": 16.2343,
+          "tail_cost": 32.384,
+          "delivered_minutes": 12.536595790148521
+        },
+        "independent": {
+          "failure_pct": 22.06,
+          "backup_pct": 1.09,
+          "mean_cost": 23.7245,
+          "tail_cost": 65.0,
+          "delivered_minutes": 12.01398511675648
+        },
+        "joint": {
+          "failure_pct": 2.8,
+          "backup_pct": 20.35,
+          "mean_cost": 16.5365,
+          "tail_cost": 32.32,
+          "delivered_minutes": 14.72170781893004
+        }
+      },
+      "joint_minus_baseline_ci95": {
+        "shortest_pair": {
+          "failure_pp": [
+            -19.26,
+            -20.035924645754722,
+            -18.48407535424528
+          ],
+          "mean_cost": [
+            -7.188,
+            -7.485455225756907,
+            -6.890544774243092
+          ]
+        },
+        "mean": {
+          "failure_pp": [
+            -3.61,
+            -4.047399680283412,
+            -3.1726003197165875
+          ],
+          "mean_cost": [
+            0.3022,
+            0.11001333978472375,
+            0.49438666021527633
+          ]
+        },
+        "independent": {
+          "failure_pp": [
+            -19.26,
+            -20.035924645754722,
+            -18.48407535424528
+          ],
+          "mean_cost": [
+            -7.188,
+            -7.485455225756907,
+            -6.890544774243092
+          ]
+        }
+      },
+      "shutter_closure_counts": {
+        "0": 5629,
+        "1": 78,
+        "2": 132,
+        "3": 1521,
+        "4": 1574,
+        "5": 25,
+        "6": 36,
+        "7": 411,
+        "8": 243,
+        "9": 4,
+        "10": 7,
+        "11": 71,
+        "12": 61,
+        "13": 2,
+        "14": 3,
+        "15": 203
+      }
+    },
+    "stress": {
+      "seed": 91827,
+      "metrics": {
+        "shortest": {
+          "failure_pct": 36.16,
+          "backup_pct": 0.0,
+          "mean_cost": 31.1648,
+          "tail_cost": 65.0,
+          "delivered_minutes": 12.0
+        },
+        "shortest_pair": {
+          "failure_pct": 34.77,
+          "backup_pct": 1.39,
+          "mean_cost": 30.4698,
+          "tail_cost": 65.0,
+          "delivered_minutes": 12.021309213552046
+        },
+        "mean": {
+          "failure_pct": 13.7,
+          "backup_pct": 22.46,
+          "mean_cost": 20.384,
+          "tail_cost": 49.88,
+          "delivered_minutes": 12.780764774044032
+        },
+        "independent": {
+          "failure_pct": 34.77,
+          "backup_pct": 1.39,
+          "mean_cost": 30.4698,
+          "tail_cost": 65.0,
+          "delivered_minutes": 12.021309213552046
+        },
+        "joint": {
+          "failure_pct": 7.28,
+          "backup_pct": 28.88,
+          "mean_cost": 20.1904,
+          "tail_cost": 40.831999999999994,
+          "delivered_minutes": 16.049180327868854
+        }
+      },
+      "joint_minus_baseline_ci95": {
+        "shortest_pair": {
+          "failure_pp": [
+            -27.49,
+            -28.37080181128735,
+            -26.609198188712647
+          ],
+          "mean_cost": [
+            -10.2794,
+            -10.617896574665933,
+            -9.940903425334069
+          ]
+        },
+        "mean": {
+          "failure_pp": [
+            -6.42,
+            -7.0583975116761435,
+            -5.781602488323856
+          ],
+          "mean_cost": [
+            -0.1936,
+            -0.4701276085208018,
+            0.08292760852080183
+          ]
+        },
+        "independent": {
+          "failure_pp": [
+            -27.49,
+            -28.37080181128735,
+            -26.609198188712647
+          ],
+          "mean_cost": [
+            -10.2794,
+            -10.617896574665933,
+            -9.940903425334069
+          ]
+        }
+      },
+      "shutter_closure_counts": {
+        "0": 3818,
+        "1": 86,
+        "2": 112,
+        "3": 1930,
+        "4": 1728,
+        "5": 40,
+        "6": 74,
+        "7": 832,
+        "8": 430,
+        "9": 10,
+        "10": 12,
+        "11": 220,
+        "12": 206,
+        "13": 3,
+        "14": 4,
+        "15": 495
+      }
+    }
+  }
+}
