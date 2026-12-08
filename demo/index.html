@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shutter Shift | Museum routing simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <main>
+    <header class="title">
+      <div>
+        <p class="kicker"><span></span> COMP 3106 · ROUTING UNDER UNCERTAINTY</p>
+        <h1>Shutter <em>Shift</em></h1>
+        <p>Compare two dispatch plans when a shared relay can close both of the fastest routes.</p>
+      </div>
+      <label class="comparison">Compare with
+        <select id="method" aria-label="Comparison planner"></select>
+      </label>
+    </header>
+
+    <div class="workspace">
+      <section class="map" aria-labelledby="map-title">
+        <div class="map-head">
+          <h2 id="map-title">Museum floor plan</h2>
+          <button id="map-policy" type="button" aria-pressed="false">Map shows joint planner</button>
+        </div>
+        <canvas id="floor" aria-label="Schematic with receiving at left, a vault at right, and four shutter-controlled routes in between."></canvas>
+        <div class="legend"><span><i class="primary"></i> Planned primary</span><span><i class="backup"></i> Planned backup</span><span><i class="closed"></i> Closed shutter</span></div>
+      </section>
+
+      <aside class="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Set the closures</h2>
+        <div class="presets" role="group" aria-label="Closure presets">
+          <button data-mask="0" aria-pressed="false">All open</button>
+          <button data-mask="3" aria-pressed="true">Shared relay fault</button>
+          <button data-mask="11" aria-pressed="false">Relay + archive</button>
+          <button data-mask="15" aria-pressed="false">Building outage</button>
+        </div>
+        <div id="shutters" role="group" aria-label="Individual shutter closures"></div>
+        <p class="shutter-note">Textile and Print use the same relay. Its failure can close both at once.</p>
+      </aside>
+    </div>
+
+    <div id="dispatch" class="dispatch" aria-live="polite" aria-atomic="true"></div>
+
+    <section class="benchmark" aria-labelledby="benchmark-title">
+      <div class="benchmark-head">
+        <div><h2 id="benchmark-title">Held-out benchmark</h2><p>Each planner faces the same 10,000 test shifts per condition.</p></div>
+        <label class="comparison">Conditions<select id="regime"><option value="nominal">Nominal</option><option value="stress">Stress</option></select></label>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Planner</th><th scope="col">Failure rate</th><th scope="col">Mean loss</th><th scope="col">Worst 20% loss</th></tr></thead><tbody id="metrics"></tbody></table></div>
+    </section>
+  </main>
+</body>
+</html>
